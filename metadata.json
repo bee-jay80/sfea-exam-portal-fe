@@ -1,0 +1,6 @@
+{
+  "name": "SFEA Exam Portal",
+  "description": "Sound Foundation Edtech Academy (SFEA) examination management and role-based authentication portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
