@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { AlertCircle, ArrowRight, Eye, EyeOff } from 'lucide-react';
+import { AlertCircle, ArrowRight, CheckCircle2, Eye, EyeOff } from 'lucide-react';
 import { AuthLayout } from '../components/AuthLayout';
 import { ROLE_META } from '../config/apiConfig';
 import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
 import { parseApiError } from '../services/api';
 import { ParsedApiError, UserRole } from '../types/auth';
 
@@ -11,6 +12,7 @@ const ROLES: UserRole[] = ['student', 'teacher', 'instructor', 'admin'];
 
 export function RegisterPage() {
   const { register } = useAuth();
+  const { showToast } = useToast();
   const navigate = useNavigate();
 
   const [email, setEmail] = useState('');
@@ -24,6 +26,8 @@ export function RegisterPage() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<ParsedApiError | null>(null);
+
+  const meetsMinLength = password.length >= 8;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -50,6 +54,7 @@ export function RegisterPage() {
         fieldErrors,
         status: null,
         isNetworkError: false,
+        isRateLimited: false,
       });
       return;
     }
@@ -63,6 +68,12 @@ export function RegisterPage() {
         phone_number: phoneNumber.trim() || undefined,
         role,
         password,
+      });
+
+      showToast({
+        type: 'success',
+        title: 'Verification code sent',
+        description: res.detail,
       });
 
       navigate('/verify-otp', {
@@ -140,7 +151,7 @@ export function RegisterPage() {
               autoComplete="given-name"
               value={firstName}
               onChange={(e) => setFirstName(e.target.value)}
-              placeholder="John"
+              placeholder="Ada"
               className={`w-full px-3.5 py-2.5 rounded-lg bg-white border text-sm text-[#171717] placeholder:text-[#8C867E] focus:outline-none focus:ring-2 focus:ring-[#C94F0A]/20 focus:border-[#C94F0A] transition-colors ${
                 error?.fieldErrors.first_name
                   ? 'border-red-400'
@@ -168,7 +179,7 @@ export function RegisterPage() {
               autoComplete="family-name"
               value={lastName}
               onChange={(e) => setLastName(e.target.value)}
-              placeholder="Doe"
+              placeholder="Lovelace"
               className={`w-full px-3.5 py-2.5 rounded-lg bg-white border text-sm text-[#171717] placeholder:text-[#8C867E] focus:outline-none focus:ring-2 focus:ring-[#C94F0A]/20 focus:border-[#C94F0A] transition-colors ${
                 error?.fieldErrors.last_name
                   ? 'border-red-400'
@@ -242,17 +253,31 @@ export function RegisterPage() {
           </div>
         </div>
 
-        <p className="text-xs text-[#5C5852] bg-[#F5F3F0] border border-[#E5E0D8] rounded-lg px-3 py-2">
+        <p className="text-xs text-[#5C5852] bg-[#FFF1E7]/70 border border-[#F2C9AF] rounded-lg px-3 py-2">
           {ROLE_META[role].summary}
         </p>
 
         <div>
-          <label
-            htmlFor="reg-password"
-            className="block text-sm font-medium text-[#171717] mb-1.5"
-          >
-            Password <span className="text-[#C94F0A]">*</span>
-          </label>
+          <div className="flex items-center justify-between gap-2 mb-1.5">
+            <label
+              htmlFor="reg-password"
+              className="block text-sm font-medium text-[#171717]"
+            >
+              Password <span className="text-[#C94F0A]">*</span>
+            </label>
+            {password.length > 0 && (
+              <span
+                className={`inline-flex items-center gap-1 text-xs ${
+                  meetsMinLength ? 'text-emerald-800' : 'text-[#5C5852]'
+                }`}
+              >
+                {meetsMinLength && (
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
+                )}
+                <span>8+ characters</span>
+              </span>
+            )}
+          </div>
           <div className="relative">
             <input
               id="reg-password"
@@ -322,7 +347,7 @@ export function RegisterPage() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-2.5 px-4 rounded-lg bg-[#C94F0A] hover:bg-[#AD4207] disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C94F0A]"
+          className="w-full py-2.5 px-4 rounded-lg bg-[#C94F0A] hover:bg-[#A83F06] disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C94F0A]"
         >
           <span>
             {isSubmitting ? 'Creating account...' : 'Register & Send OTP'}
@@ -337,7 +362,7 @@ export function RegisterPage() {
         Already have an active account?{' '}
         <Link
           to="/login"
-          className="font-semibold text-[#C94F0A] hover:text-[#AD4207] underline underline-offset-4"
+          className="font-semibold text-[#C94F0A] hover:text-[#A83F06] underline underline-offset-4"
         >
           Sign in
         </Link>

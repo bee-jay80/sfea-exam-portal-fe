@@ -30,9 +30,9 @@ export function AccountSummaryCard({ user }: AccountSummaryCardProps) {
 
         <Link
           to="/profile"
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#E5E0D8] bg-white hover:bg-[#F5F3F0] text-xs font-semibold text-[#171717] transition-colors whitespace-nowrap shrink-0 self-start sm:self-center"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#E5E0D8] bg-white hover:bg-[#FFF1E7] text-xs font-semibold text-[#171717] transition-colors whitespace-nowrap shrink-0 self-start sm:self-center"
         >
-          <span>View Full Profile</span>
+          <span>Profile & Security</span>
           <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
         </Link>
       </div>

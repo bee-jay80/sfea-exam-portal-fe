@@ -1,11 +1,14 @@
 import { api } from './api';
 import {
   AuthSuccessResponse,
+  DetailResponse,
+  ForgotPasswordPayload,
   LoginPayload,
   PaginatedResponse,
   RefreshTokenResponse,
   RegisterPayload,
   RegisterResponse,
+  ResetPasswordPayload,
   User,
   VerifyOtpPayload,
 } from '../types/auth';
@@ -17,7 +20,15 @@ export const authService = {
   },
 
   async verifyOtp(payload: VerifyOtpPayload): Promise<AuthSuccessResponse> {
-    const response = await api.post<AuthSuccessResponse>('/auth/verify-otp/', payload);
+    const response = await api.post<AuthSuccessResponse>(
+      '/auth/verify-otp/',
+      payload
+    );
+    return response.data;
+  },
+
+  async resendOtp(): Promise<DetailResponse> {
+    const response = await api.post<DetailResponse>('/auth/resend-otp/');
     return response.data;
   },
 
@@ -28,6 +39,39 @@ export const authService = {
 
   async refreshToken(): Promise<RefreshTokenResponse> {
     const response = await api.post<RefreshTokenResponse>('/auth/token/refresh/');
+    return response.data;
+  },
+
+  async forgotPassword(payload: ForgotPasswordPayload): Promise<DetailResponse> {
+    const response = await api.post<DetailResponse>(
+      '/auth/password/forgot/',
+      payload
+    );
+    return response.data;
+  },
+
+  async resendPasswordResetOtp(): Promise<DetailResponse> {
+    const response = await api.post<DetailResponse>(
+      '/auth/password/resend-otp/'
+    );
+    return response.data;
+  },
+
+  async verifyPasswordResetOtp(
+    payload: VerifyOtpPayload
+  ): Promise<DetailResponse> {
+    const response = await api.post<DetailResponse>(
+      '/auth/password/verify-otp/',
+      payload
+    );
+    return response.data;
+  },
+
+  async resetPassword(payload: ResetPasswordPayload): Promise<DetailResponse> {
+    const response = await api.post<DetailResponse>(
+      '/auth/password/reset/',
+      payload
+    );
     return response.data;
   },
 

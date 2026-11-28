@@ -1,0 +1,1234 @@
+# SFEA EXAM PORTAL — COMPLETE WEBSITE REDESIGN, UI/UX IMPROVEMENT AND LANDING PAGE DEVELOPMENT
+
+## PROJECT OBJECTIVE
+
+I want you to improve the entire existing Sound Foundation Edtech Academy (SFEA) Online Examination Portal website.
+
+Your task is to make the website significantly more presentable, modern, interactive, intuitive and enjoyable to use while maintaining a professional educational platform identity.
+
+I also want you to create a complete public-facing landing page for the platform.
+
+**IMPORTANT: This is an existing application. You have already generated several pages for this project. I do not want you to discard the existing work or rebuild the application from scratch.**
+
+You must inspect the existing project, understand its architecture, review all existing pages and components, and improve the current application systematically.
+
+I have also uploaded a PDF titled:
+
+**SFEA_Online_Examination_Portal_TDD.pdf**
+
+This document contains important information about the platform's technical architecture, API endpoints, database structure, authentication, examination workflows, grading logic, result publication, security and frontend requirements.
+
+You MUST study this document and use it as a technical reference throughout the improvement process.
+
+The existing backend implementation and its actual API documentation must also be inspected. Where the PDF describes proposed functionality that has not yet been implemented in the backend, do not invent endpoints or pretend that the functionality already works.
+
+The final application should look and feel like a polished, modern EdTech examination management platform.
+
+---
+
+# PART 1: UNDERSTAND THE ORGANISATION AND THE PLATFORM
+
+## 1. About Sound Foundation Edtech Academy
+
+Sound Foundation Edtech Academy (SFEA) is an educational and technology training institution founded on 3rd October 2022.
+
+The academy provides academic preparation and technology education.
+
+It operates two major educational divisions.
+
+### A. JAMB and WAEC Academic Preparation
+
+SFEA prepares students for:
+
+- JAMB.
+- WAEC.
+
+Students are organised into three academic categories:
+
+- Science.
+- Commercial.
+- Arts.
+
+Students study subjects relevant to their selected academic category and examination goals.
+
+### B. Technology Training
+
+SFEA provides technology training in:
+
+- Frontend Web Development.
+- Backend Web Development.
+- Web/Product Design (UI/UX).
+- Cybersecurity.
+- Data Analysis.
+- Digital Marketing.
+
+The academy aims to combine quality academic education with practical technology skills.
+
+## 2. Purpose of the SFEA Exam Portal
+
+The SFEA Exam Portal is a centralised digital examination management platform designed to make assessments easier and more organised for students, teachers, instructors and administrators.
+
+It provides a platform where:
+
+- Students access examinations assigned to them.
+- Students take examinations online.
+- Students submit their answers.
+- Teachers create and manage examinations.
+- Teachers manage student submissions.
+- Teachers grade written answers where necessary.
+- Teachers manage and publish examination results.
+- Students view their results when they have been officially published.
+- Administrators manage users, academic structures and examination activities.
+
+The platform should communicate the idea of a smarter, more convenient and organised examination experience.
+
+---
+
+# PART 2: REDESIGN AND IMPROVE THE ENTIRE EXISTING WEBSITE
+
+This is one of the most important parts of the task.
+
+Do not limit your improvements to the landing page.
+
+Review ALL existing application pages and improve their visual design, layout, usability, consistency and interactions.
+
+The goal is to make the entire application feel like one carefully designed product rather than a collection of disconnected pages.
+
+## 3. Overall Design Direction
+
+Give the SFEA Exam Portal a modern EdTech SaaS appearance.
+
+The interface should be:
+
+- Professional.
+- Clean.
+- Modern.
+- Interactive.
+- Visually engaging.
+- Friendly and welcoming.
+- Easy to navigate.
+- Fun without looking childish.
+- Consistent across all pages.
+- Responsive on desktop, tablets and mobile devices.
+
+I want a balance between a professional academic platform and a lively, enjoyable digital experience.
+
+Do not make the website look overly corporate, dull or boring.
+
+Introduce personality through thoughtful animations, attractive illustrations, interactive cards, meaningful icons, visual progress indicators and engaging micro-interactions.
+
+## 4. Brand Identity and Colour System
+
+Use the following SFEA colour palette consistently:
+
+| Colour | Hex |
+|---|---|
+| Primary Orange | #C94F0A |
+| Deep Orange | #A83F06 |
+| Near Black | #171717 |
+| Warm Off-White | #F5F3F0 |
+| Light Orange | #FFF1E7 |
+| White | #FFFFFF |
+
+### Colour usage
+
+- Use orange for primary actions, active navigation, highlights and important interface elements.
+- Use near-black for headings and important text.
+- Use warm off-white and white for backgrounds and cards.
+- Use light orange for subtle highlights and information sections.
+- Use green, blue, red and other semantic colours sparingly for success, information, warning and error states.
+
+Maintain sufficient contrast and readability.
+
+Create a consistent design system for:
+
+- Buttons.
+- Input fields.
+- Cards.
+- Tables.
+- Navigation.
+- Modals.
+- Dropdowns.
+- Badges.
+- Alerts.
+- Empty states.
+- Loading states.
+- Form validation.
+- Page headings.
+
+Avoid inconsistent colours, random border radii and excessive shadows.
+
+## 5. Make the Interface More Interactive and Fun
+
+Introduce meaningful interactions throughout the website.
+
+Examples:
+
+### Dashboard interactions
+
+- Animated statistics and progress indicators.
+- Interactive examination cards.
+- Hover effects on cards and navigation items.
+- Smooth transitions between dashboard sections.
+- Attractive progress bars.
+- Interactive charts where actual data is available.
+- Friendly welcome messages.
+- Useful empty states with illustrations and clear actions.
+
+### Form interactions
+
+- Clear focus states.
+- Inline validation feedback.
+- Password visibility toggles.
+- Loading states on buttons.
+- Helpful form instructions.
+- Success and error notifications.
+- Confirmation dialogs for important actions.
+
+### Navigation interactions
+
+- Smooth sidebar expansion and collapse.
+- Clear active navigation states.
+- Responsive mobile navigation.
+- Breadcrumbs where useful.
+- Helpful tooltips for icon-only controls.
+
+### Examination interactions
+
+- Clear question navigation.
+- Visual indication of answered, unanswered and flagged questions where supported.
+- Clear answer-saving indicators.
+- A visible examination countdown.
+- A submission confirmation dialog.
+- Helpful examination instructions.
+- Smooth transitions between questions.
+
+### General interactions
+
+- Subtle animations.
+- Smooth page transitions where appropriate.
+- Toast notifications.
+- Skeleton loading states.
+- Responsive menus.
+- Interactive dropdowns.
+- Accessible modals.
+
+All interactions must have real functionality. Do not create decorative buttons that do nothing.
+
+Respect accessibility and reduced-motion preferences.
+
+---
+
+# PART 3: IMPROVE THE DIFFERENT USER EXPERIENCES
+
+The application has different user roles. Their interfaces should reflect their responsibilities.
+
+Maintain role-based navigation and access control.
+
+## 6. Student Experience
+
+Students should have a clean, welcoming and easy-to-understand dashboard.
+
+The student experience should include the following areas where supported by the existing backend.
+
+### Student Dashboard Overview
+
+Display:
+
+- Welcome message.
+- Student name.
+- Academic programme or learning track.
+- Assigned examinations.
+- Upcoming examinations.
+- Completed examinations.
+- Published results.
+- Recent activity.
+- Relevant notifications.
+- Examination performance overview.
+
+Use attractive cards and clear visual hierarchy.
+
+Do not display fabricated statistics. Use real API data or meaningful empty states.
+
+### My Examinations
+
+Organise examinations into categories:
+
+- Available.
+- Upcoming.
+- In Progress.
+- Completed.
+- Locked or Unavailable.
+
+Each examination card should display relevant information such as:
+
+- Examination title.
+- Subject or learning track.
+- Duration.
+- Total marks.
+- Availability.
+- Examination status.
+- Start or Continue action where appropriate.
+
+Use clear status badges.
+
+Students should only be able to start examinations that they are authorised and eligible to take.
+
+### Examination Interface
+
+Improve the actual examination-taking experience.
+
+Include:
+
+- Examination title.
+- Examination instructions.
+- Countdown timer.
+- Question number.
+- Question navigation panel.
+- Current question.
+- Answer input area.
+- Previous and Next buttons.
+- Answer-saving status.
+- Submit Examination button.
+
+Support the question types defined in the technical documentation:
+
+1. Multiple Choice.
+2. True/False.
+3. Short Answer.
+4. Long Answer.
+5. Programming Questions.
+
+The interface should adapt to the question type.
+
+For programming questions, where the backend and execution service support them, provide:
+
+- Code editor using Monaco Editor.
+- Supported language selector.
+- Problem description.
+- Run button.
+- Execution feedback.
+- Submit Code action.
+
+Important examination rules:
+
+- The backend controls examination deadlines.
+- The frontend countdown is only a visual representation of the server deadline.
+- Answers should be saved through the backend.
+- Do not falsely show that an answer has been saved until the server confirms it.
+- Handle network errors gracefully.
+- Prevent students from changing answers after the backend deadline.
+- Never expose correct answers or hidden programming test cases to students.
+
+### Student Results
+
+Create an attractive results page.
+
+Display:
+
+- Examination title.
+- Subject.
+- Score obtained.
+- Total marks.
+- Percentage.
+- Grade label if returned by the backend.
+- Examination date.
+- Result publication status.
+
+Include charts or performance summaries where appropriate and where actual data is available.
+
+Students must only see results officially published and authorised for their accounts.
+
+Provide useful empty states when no results have been published.
+
+### Student Profile
+
+Improve the student profile page.
+
+Display relevant account information and academic details returned by the API.
+
+Provide account settings and password management where supported.
+
+---
+
+## 7. Teacher and Instructor Experience
+
+The instructor dashboard should focus on examination administration, assessment management and student performance.
+
+### Teacher Dashboard Overview
+
+Display:
+
+- Welcome message.
+- Total examinations created.
+- Published examinations.
+- Draft examinations.
+- Active examinations.
+- Student submissions.
+- Pending grading.
+- Recently published results.
+- Recent activities.
+
+All figures must come from actual backend data.
+
+### Examination Management
+
+Improve the examination management interface.
+
+Teachers should be able to:
+
+- View their examinations.
+- Create examinations.
+- Edit draft examinations.
+- Configure examination duration.
+- Set availability dates.
+- Assign examinations to eligible classes or students.
+- Publish examinations.
+- Close examinations.
+- Archive examinations where permitted.
+
+Use a clean examination table with filters and search.
+
+### Examination Builder
+
+Create an intuitive examination creation and editing experience.
+
+Support the documented question types:
+
+- Multiple Choice.
+- True/False.
+- Short Answer.
+- Long Answer.
+- Programming.
+
+The question editor should allow teachers to:
+
+- Enter question text.
+- Assign marks.
+- Set question order.
+- Configure required questions.
+- Add answer options where applicable.
+- Configure correct answers for objective questions.
+- Configure programming questions where supported.
+
+Use an organised form or step-based builder.
+
+Show total examination marks and useful validation feedback.
+
+Do not expose correct answers to student-facing interfaces.
+
+### Student Submissions and Grading
+
+Create a professional grading workspace.
+
+Teachers should be able to:
+
+- View examination submissions.
+- Filter submissions.
+- Open an individual student's attempt.
+- Review submitted answers.
+- Grade written answers.
+- Enter awarded marks.
+- Add feedback.
+- Review automatic grading results.
+- Finalise grading where authorised.
+
+Display the maximum marks beside each grading input.
+
+Validate score ranges.
+
+For manual score changes, respect the backend's audit logging requirements.
+
+### Result Management
+
+Provide a result management interface where authorised teachers can:
+
+- View examination results.
+- Review scores.
+- Identify pending grading.
+- Finalise results.
+- Publish results.
+- View publication status.
+
+The interface must clearly distinguish between:
+
+- Submitted.
+- Pending Grading.
+- Graded.
+- Reviewed.
+- Published.
+
+A result must not be displayed to students simply because grading is complete. It must follow the backend publication rules.
+
+---
+
+## 8. Administrator Experience
+
+The administrator dashboard should provide a central overview of academy operations.
+
+Where supported by the backend, provide:
+
+- User management.
+- Student management.
+- Teacher and instructor management.
+- Account approval.
+- Branch management.
+- Academic programme management.
+- Course and class management.
+- Student enrolment.
+- Teacher assignment.
+- Examination overview.
+- System activity.
+- Reports.
+
+Improve tables, filters, search, action menus, forms and confirmation dialogs.
+
+Administrative actions must be protected by the appropriate backend permissions.
+
+---
+
+# PART 4: ACADEMIC ORGANISATION AND ACCESS RULES
+
+## 9. Separate Technology and JAMB/WAEC Academic Experiences
+
+This is an important requirement.
+
+SFEA has two different learning divisions.
+
+### Technology Division
+
+Technology students may belong to one of these tracks:
+
+- Frontend Development.
+- Backend Development.
+- UI/UX and Product Design.
+- Cybersecurity.
+- Data Analysis.
+- Digital Marketing.
+
+### JAMB/WAEC Division
+
+Academic students may belong to:
+
+- Science.
+- Commercial.
+- Arts.
+
+They may also have assigned subjects based on their academic category.
+
+The frontend must reflect these differences.
+
+Do not mix technology subjects and JAMB/WAEC subjects in a student's dashboard.
+
+Students must only see examinations relevant to their programme, track, class, subject, cohort or explicit examination assignment.
+
+**Critical access rule:** JAMB/WAEC students must not be able to access technology examinations, and technology students must not automatically gain access to JAMB/WAEC examinations.
+
+The backend must enforce these restrictions. Frontend filtering alone is not sufficient.
+
+Support students who may have multiple valid enrolments if the backend permits it.
+
+---
+
+# PART 5: TECHNICAL DOCUMENTATION AND API INTEGRATION
+
+## 10. Study the Uploaded Technical Design Document
+
+Use the uploaded PDF:
+
+SFEA_Online_Examination_Portal_TDD.pdf
+
+Study the sections covering:
+
+- System architecture.
+- Backend architecture.
+- Database design.
+- API design.
+- Authentication.
+- Examination workflow.
+- Question management.
+- Student attempts.
+- Answer saving.
+- Examination timing.
+- Automatic and manual grading.
+- Programming examinations.
+- Result publication.
+- Notifications.
+- Security.
+- Frontend architecture.
+
+Use the document as a guide for how the frontend should interact with the backend.
+
+Do not blindly copy the proposed architecture where the actual existing implementation differs.
+
+## 11. API Endpoint Reference
+
+The technical document describes the following endpoint structure.
+
+All endpoints use the `/api/v1/` prefix unless otherwise specified.
+
+### Authentication
+
+- POST `/api/v1/auth/login/`
+- POST `/api/v1/auth/logout/`
+- POST `/api/v1/auth/token/refresh/`
+- GET `/api/v1/auth/me/`
+- POST `/api/v1/auth/password/change/`
+- POST `/api/v1/auth/password/reset/`
+
+### User Management
+
+- GET `/api/v1/users/`
+- POST `/api/v1/users/`
+- GET `/api/v1/users/{id}/`
+- PATCH `/api/v1/users/{id}/`
+- DELETE `/api/v1/users/{id}/`
+
+### Academic Management
+
+- GET `/api/v1/branches/`
+- POST `/api/v1/branches/`
+- GET `/api/v1/courses/`
+- POST `/api/v1/courses/`
+- GET `/api/v1/classes/`
+- POST `/api/v1/classes/`
+- GET `/api/v1/classes/{id}/students/`
+- POST `/api/v1/classes/{id}/students/`
+- GET `/api/v1/classes/{id}/teachers/`
+- POST `/api/v1/classes/{id}/teachers/`
+
+### Examination Management
+
+- GET `/api/v1/examinations/`
+- POST `/api/v1/examinations/`
+- GET `/api/v1/examinations/{id}/`
+- PATCH `/api/v1/examinations/{id}/`
+- DELETE `/api/v1/examinations/{id}/`
+- POST `/api/v1/examinations/{id}/publish/`
+- POST `/api/v1/examinations/{id}/close/`
+- POST `/api/v1/examinations/{id}/archive/`
+- GET `/api/v1/examinations/{id}/questions/`
+- POST `/api/v1/examinations/{id}/questions/`
+- POST `/api/v1/examinations/{id}/assignments/`
+- GET `/api/v1/examinations/{id}/assignments/`
+
+### Question Management
+
+- GET `/api/v1/questions/{id}/`
+- PATCH `/api/v1/questions/{id}/`
+- DELETE `/api/v1/questions/{id}/`
+- POST `/api/v1/questions/{id}/options/`
+- POST `/api/v1/questions/{id}/programming-config/`
+- POST `/api/v1/questions/{id}/test-cases/`
+
+### Student Examination Operations
+
+- GET `/api/v1/student/examinations/`
+- GET `/api/v1/student/examinations/{id}/instructions/`
+- POST `/api/v1/student/examinations/{id}/start/`
+- GET `/api/v1/attempts/{id}/`
+- GET `/api/v1/attempts/{id}/questions/`
+- PUT `/api/v1/attempts/{id}/answers/{question_id}/`
+- POST `/api/v1/attempts/{id}/submit/`
+
+### Programming Examination Operations
+
+- POST `/api/v1/attempts/{id}/questions/{question_id}/run/`
+- POST `/api/v1/attempts/{id}/questions/{question_id}/submit-code/`
+- GET `/api/v1/code-executions/{job_id}/`
+
+### Teacher Grading
+
+- GET `/api/v1/teacher/examinations/{id}/submissions/`
+- GET `/api/v1/teacher/attempts/{id}/`
+- GET `/api/v1/teacher/attempts/{id}/answers/`
+- PATCH `/api/v1/teacher/answers/{id}/grade/`
+- POST `/api/v1/teacher/attempts/{id}/finalize-grading/`
+
+### Results
+
+- GET `/api/v1/teacher/examinations/{id}/results/`
+- POST `/api/v1/teacher/examinations/{id}/publish-results/`
+- GET `/api/v1/student/results/`
+- GET `/api/v1/student/results/{id}/`
+
+### API documentation
+
+The technical document specifies:
+
+- `/api/schema/`
+- `/api/docs/`
+- `/api/redoc/`
+
+The actual deployed or local backend schema should be checked before implementing API calls.
+
+## 12. CRITICAL: Verify Actual Backend Endpoints Before Integration
+
+The endpoint list above is taken from the proposed Technical Design Document. It is not proof that all those endpoints are currently implemented.
+
+Before integrating:
+
+1. Inspect the existing API service files.
+2. Inspect the backend's available OpenAPI schema.
+3. Check the actual request and response formats.
+4. Check authentication requirements.
+5. Check permissions and role restrictions.
+6. Check which endpoints are implemented and functional.
+7. Identify endpoints that are missing or not yet available.
+
+Use the actual backend API schema as the source of truth for current integration.
+
+If an endpoint is missing:
+
+- Do not invent a replacement endpoint.
+- Do not make fake API requests.
+- Do not display fake successful responses.
+- Do not silently substitute localStorage data for backend records.
+- Clearly separate unfinished UI from working functionality.
+- Use a meaningful empty or unavailable state until the backend functionality exists.
+
+Where the PDF and actual backend implementation disagree, follow the actual backend implementation and report the discrepancy.
+
+## 13. Authentication and Security Requirements
+
+Authentication is particularly important.
+
+The existing project uses a Django-based authentication system with email verification and account approval workflows.
+
+Inspect the actual implementation and preserve its existing behaviour.
+
+Important requirements:
+
+- Users must authenticate before accessing protected pages.
+- Inactive or unapproved accounts must not be allowed into protected dashboards.
+- Administrator approval must be respected.
+- User roles must determine accessible pages and actions.
+- Students must not access instructor or administrator features.
+- Teachers must not access unrelated classes or examinations.
+- Students must not retrieve another student's attempts, answers or results.
+
+Respect the existing secure cookie-based authentication approach.
+
+If JWT tokens are stored in HTTP-only cookies:
+
+- Send requests with the appropriate credentials configuration.
+- Handle CSRF protection correctly.
+- Implement token refresh according to the existing backend flow.
+- Handle expired sessions gracefully.
+- Do not expose HTTP-only cookies to JavaScript.
+- Do not store long-lived refresh tokens in localStorage.
+
+Preserve the existing registration, email verification, OTP verification, password reset and account approval workflows.
+
+Do not replace these workflows with a new authentication system.
+
+---
+
+# PART 6: EXAMINATION BUSINESS LOGIC
+
+## 14. Examination Workflow
+
+The examination interface must follow the backend workflow.
+
+When a student starts an examination:
+
+1. The student requests to start the examination.
+2. The backend verifies authentication.
+3. The backend verifies examination assignment.
+4. The backend checks publication status.
+5. The backend checks availability dates.
+6. The backend checks the attempt limit.
+7. The backend creates the attempt.
+8. The backend records the examination version.
+9. The backend sets the start time.
+10. The backend calculates the deadline.
+11. The backend returns the permitted examination questions.
+
+The frontend should display the returned information.
+
+It must not independently determine whether the student is eligible to start.
+
+## 15. Answer Saving and Submission
+
+Implement answer autosaving using the actual backend endpoints.
+
+Autosave should occur when appropriate, such as:
+
+- When a student changes an answer.
+- When a student moves away from a question.
+- At a reasonable periodic interval.
+- When the student explicitly submits.
+
+Show clear save states:
+
+- Saving.
+- Saved.
+- Save failed.
+- Reconnecting.
+
+Do not show a false successful save state.
+
+Submission should require clear confirmation.
+
+After submission, update the examination state using the backend response.
+
+## 16. Grading Logic
+
+Respect the grading architecture in the technical document.
+
+Objective questions may be automatically graded.
+
+Written questions may require teacher grading.
+
+Programming questions may use a separate isolated execution service.
+
+The frontend must never calculate or determine official examination scores.
+
+Display scores returned by the backend.
+
+Do not expose hidden programming test cases, correct objective answers or internal grading information to students.
+
+## 17. Result Publication
+
+Results follow a controlled lifecycle:
+
+- NOT_STARTED.
+- IN_PROGRESS.
+- SUBMITTED.
+- PENDING_GRADING.
+- GRADED.
+- REVIEWED.
+- PUBLISHED.
+
+The interface must clearly distinguish these states.
+
+Students must only see results that are officially published and authorised for their accounts.
+
+Teachers and administrators should have the appropriate result review and publication controls.
+
+---
+
+# PART 7: CREATE A COMPLETE PUBLIC LANDING PAGE
+
+## 18. Landing Page Objective
+
+Create a polished, attractive and engaging landing page for the SFEA Exam Portal.
+
+This must be a public-facing introduction to the platform.
+
+It should explain:
+
+- What Sound Foundation Edtech Academy is.
+- What the Exam Portal does.
+- How students benefit.
+- How teachers and instructors benefit.
+- How administrators benefit.
+- Why digital examination management is useful.
+- How users can access their accounts.
+
+The landing page must be integrated into the existing project and routing system.
+
+Do not create a separate disconnected application.
+
+## 19. Landing Page Navigation
+
+Create a responsive navigation bar containing:
+
+- SFEA logo or existing logo asset.
+- Home.
+- About.
+- Features.
+- For Students.
+- For Instructors.
+- Programmes.
+- Contact.
+- Login.
+- Get Started, where registration is supported.
+
+Use the existing routes.
+
+## 20. Hero Section
+
+Create a visually impressive hero section.
+
+Suggested headline:
+
+**Your Examinations. Your Results. Your Progress. All in One Place.**
+
+Supporting text:
+
+"Welcome to the Sound Foundation Edtech Academy Exam Portal — a smarter way to access examinations, complete assessments, manage results and track academic progress. Whether you're preparing for JAMB and WAEC or developing practical technology skills, SFEA makes your examination experience easier and more organised."
+
+Primary button:
+
+**Access Your Portal**
+
+Secondary button:
+
+**Explore Features**
+
+Include a beautiful visual representation of the actual application.
+
+Possible visual elements:
+
+- Student dashboard preview.
+- Examination interface preview.
+- Result summary.
+- Examination progress card.
+- Published result card.
+
+Use realistic UI mockups, not fabricated statistics or fake user testimonials.
+
+## 21. About the Portal
+
+Heading:
+
+**A Better Way to Learn, Assess and Grow**
+
+Explain the purpose of the portal and its role in making assessments more organised and accessible.
+
+Highlight:
+
+- Easy examination access.
+- Organised assessments.
+- Online submissions.
+- Simplified result management.
+- Student performance tracking.
+- Digital examination administration.
+
+## 22. Features for Students
+
+Heading:
+
+**An Easier Examination Experience for Every Student**
+
+Create engaging feature cards for:
+
+- Easy Exam Access.
+- Online Examination.
+- Answer Submission.
+- Result Access.
+- Academic Progress Tracking.
+- Organised Examination History.
+
+## 23. Features for Instructors
+
+Heading:
+
+**Everything Instructors Need to Manage Assessments**
+
+Include:
+
+- Examination Creation.
+- Question Management.
+- Examination Scheduling.
+- Student Assignment.
+- Submission Management.
+- Objective Auto-Grading.
+- Manual Grading.
+- Result Management and Publication.
+- Student Performance Monitoring.
+
+## 24. Academic Programmes
+
+Heading:
+
+**One Academy. Multiple Learning Paths.**
+
+Show two main programme categories.
+
+**Academic Preparation**
+- JAMB.
+- WAEC.
+- Science.
+- Commercial.
+- Arts.
+
+**Technology Training**
+- Frontend Development.
+- Backend Development.
+- UI/UX and Product Design.
+- Cybersecurity.
+- Data Analysis.
+- Digital Marketing.
+
+Use attractive visual cards and appropriate illustrations.
+
+## 25. How the Portal Works
+
+Create a simple process section.
+
+For students:
+
+1. Access your account.
+2. View your assigned examinations.
+3. Start and complete your examination.
+4. Submit your answers.
+5. View your results when published.
+
+For instructors:
+
+1. Create an examination.
+2. Add questions and configure marks.
+3. Assign the examination.
+4. Review submissions and grade answers.
+5. Publish results.
+
+## 26. Why Choose SFEA Exam Portal?
+
+Highlight:
+
+- Centralised examination access.
+- More organised assessment processes.
+- Convenient online submissions.
+- Simplified grading and result management.
+- Better visibility into academic performance.
+- Support for academic and technology programmes.
+
+Avoid unsupported claims.
+
+## 27. Final Call to Action
+
+Heading:
+
+**Ready to Take Your Next Examination?**
+
+Supporting text:
+
+"Your learning journey deserves a simpler assessment experience. Access your SFEA Exam Portal today and stay connected to your examinations, submissions and results."
+
+Buttons:
+
+- Login to Your Portal.
+- Get Started.
+
+## 28. Landing Page Footer
+
+Include:
+
+- SFEA branding.
+- Short academy description.
+- Quick links.
+- Academic programmes.
+- Technology training tracks.
+- Login link.
+- Verified contact information only.
+
+Copyright:
+
+© 2026 Sound Foundation Edtech Academy. All rights reserved.
+
+---
+
+# PART 8: TECHNICAL AND IMPLEMENTATION REQUIREMENTS
+
+## 29. Preserve the Existing Project
+
+Before changing anything:
+
+- Inspect the project directory.
+- Review existing pages.
+- Review existing components.
+- Review the router.
+- Review the styling system.
+- Review API service files.
+- Review authentication logic.
+- Review existing dashboard layouts.
+- Review responsive behaviour.
+
+Do not:
+
+- Delete existing pages.
+- Rebuild the application from scratch.
+- Replace the backend.
+- Rewrite authentication unnecessarily.
+- Change working API contracts.
+- Break existing routes.
+- Introduce duplicate components unnecessarily.
+- Add unnecessary dependencies.
+
+Reuse and improve existing components where possible.
+
+## 30. Frontend Architecture
+
+The technical document proposes React and Vite.
+
+Continue using the frontend framework and tools already present in the project.
+
+Organise code cleanly.
+
+Keep API communication separate from UI components.
+
+Use reusable components for:
+
+- Buttons.
+- Cards.
+- Tables.
+- Modals.
+- Forms.
+- Notifications.
+- Navigation.
+- Dashboard statistics.
+- Examination questions.
+- Result displays.
+
+Use the project's existing state management approach where possible.
+
+Avoid unnecessary complexity.
+
+## 31. Responsive Design
+
+Every page must work properly on:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile phone.
+
+Pay special attention to:
+
+- Sidebar navigation.
+- Tables.
+- Examination question navigation.
+- Code editor layout.
+- Dashboard cards.
+- Modals.
+- Forms.
+- Landing page sections.
+
+Do not allow horizontal overflow.
+
+## 32. Loading, Error and Empty States
+
+Every page that fetches API data should handle:
+
+- Initial loading.
+- Empty responses.
+- API errors.
+- Network failures.
+- Expired authentication.
+- Permission errors.
+- Successful updates.
+
+Use skeleton loaders where appropriate.
+
+Use meaningful empty states instead of blank pages.
+
+Provide useful feedback when an operation fails.
+
+## 33. Accessibility and Usability
+
+Ensure:
+
+- Readable font sizes.
+- Good colour contrast.
+- Keyboard-accessible controls.
+- Clear labels.
+- Visible focus states.
+- Accessible modal behaviour.
+- Proper form validation.
+- Helpful error messages.
+
+Do not sacrifice usability for visual appearance.
+
+---
+
+# PART 9: IMPLEMENTATION STRATEGY
+
+## 34. Work in Phases
+
+Do not attempt to make random changes across the application.
+
+Use the following implementation order.
+
+### Phase 1: Project Audit
+
+Inspect the existing application and understand:
+
+- Current pages.
+- Routes.
+- Components.
+- Design system.
+- Authentication.
+- API integrations.
+- Missing features.
+- Existing UI inconsistencies.
+
+Identify what works and what needs improvement.
+
+### Phase 2: Design System and Shared Components
+
+Establish consistent colours, typography, spacing, buttons, cards, navigation, forms and feedback components.
+
+### Phase 3: Public Landing Page
+
+Create and integrate the complete landing page.
+
+### Phase 4: Authentication Pages
+
+Improve existing login, registration, email verification, OTP and password reset pages without changing their backend workflows.
+
+### Phase 5: Student Dashboard and Examination Experience
+
+Improve the student interface, examinations, examination-taking experience and results.
+
+### Phase 6: Instructor Dashboard
+
+Improve examination creation, question management, submissions, grading and result publication interfaces.
+
+### Phase 7: Administrator Dashboard
+
+Improve account management, academic organisation and administration pages.
+
+### Phase 8: API Integration and Validation
+
+Verify all API integrations against the actual backend.
+
+Test loading, error, empty and successful states.
+
+### Phase 9: Responsive and Functional Testing
+
+Test all major pages on desktop, tablet and mobile.
+
+Verify that existing functionality still works.
+
+---
+
+# PART 10: FINAL EXPECTATIONS
+
+I want the final result to feel like a professionally designed EdTech SaaS product.
+
+The website should be:
+
+- Visually impressive.
+- Interactive.
+- Fun and engaging.
+- Consistent.
+- Responsive.
+- Easy to navigate.
+- Technically sound.
+- Connected to the existing backend.
+- Suitable for students, instructors and administrators.
+
+The landing page should introduce the academy and the platform effectively.
+
+The authenticated application should provide a smooth experience for every user role.
+
+Most importantly, do not sacrifice existing functionality for design improvements.
+
+**Before declaring the task complete, verify that:**
+
+1. The landing page has been created and integrated.
+2. Existing pages have been visually improved.
+3. Existing routes still work.
+4. Existing authentication workflows still work.
+5. Student, instructor and administrator experiences remain separated.
+6. API calls use verified backend endpoints.
+7. Examination and result access restrictions are respected.
+8. Responsive layouts work correctly.
+9. Interactive controls perform their intended actions.
+10. No fake API responses or fabricated statistics have been introduced.
+
+If the work is too large to complete in one pass, implement it progressively by phase. Preserve completed work and explain which phases remain unfinished.
+
+Do not stop after creating a design preview. Implement the actual changes in the existing project.

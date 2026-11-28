@@ -1,14 +1,19 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
+  Check,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Copy,
   RefreshCw,
   Search,
   ShieldAlert,
   Users as UsersIcon,
+  X,
 } from 'lucide-react';
+import { UsersTableSkeleton } from '../components/Skeletons';
+import { useToast } from '../context/ToastContext';
 import { parseApiError } from '../services/api';
 import { authService } from '../services/authService';
 import {
@@ -19,6 +24,7 @@ import {
 } from '../types/auth';
 import {
   formatIsoDate,
+  formatIsoDateTime,
   getRoleLabel,
   getUserDisplayName,
 } from '../utils/formatters';
@@ -33,12 +39,15 @@ const ROLE_FILTERS: Array<{ value: 'all' | UserRole; label: string }> = [
 ];
 
 export function UsersPage() {
+  const { showToast } = useToast();
   const [page, setPage] = useState(1);
   const [data, setData] = useState<PaginatedResponse<User> | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<ParsedApiError | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [roleFilter, setRoleFilter] = useState<'all' | UserRole>('all');
+  const [selectedUser, setSelectedUser] = useState<User | null>(null);
+  const [copiedId, setCopiedId] = useState(false);
 
   const fetchUsers = useCallback(async (targetPage: number) => {
     setLoading(true);
@@ -57,6 +66,15 @@ export function UsersPage() {
     fetchUsers(page);
   }, [fetchUsers, page]);
 
+  useEffect(() => {
+    if (!selectedUser) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') setSelectedUser(null);
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedUser]);
+
   const filteredResults = useMemo(() => {
     const rows = data?.results ?? [];
     const q = searchQuery.trim().toLowerCase();
@@ -74,6 +92,20 @@ export function UsersPage() {
 
   const totalPages = data ? Math.max(1, Math.ceil(data.count / PAGE_SIZE)) : 1;
 
+  async function handleCopyUuid(id: string) {
+    try {
+      await navigator.clipboard.writeText(id);
+      setCopiedId(true);
+      showToast({
+        type: 'info',
+        title: 'User UUID copied',
+      });
+      setTimeout(() => setCopiedId(false), 1800);
+    } catch {
+      // Clipboard unavailable
+    }
+  }
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -86,7 +118,7 @@ export function UsersPage() {
             <span className="font-mono text-xs text-[#171717]">
               GET /api/v1/auth/users/
             </span>{' '}
-            (20 accounts per page).
+            (20 accounts per page). Click any row to inspect account details.
           </p>
         </div>
 
@@ -143,16 +175,7 @@ export function UsersPage() {
           </div>
         </div>
 
-        {loading && (
-          <div className="p-6 space-y-3" aria-busy="true">
-            {Array.from({ length: 6 }).map((_, idx) => (
-              <div
-                key={idx}
-                className="h-10 bg-[#F5F3F0] rounded-lg animate-pulse"
-              />
-            ))}
-          </div>
-        )}
+        {loading && <UsersTableSkeleton rows={8} />}
 
         {!loading && error && (
           <div className="p-6">
@@ -227,7 +250,11 @@ export function UsersPage() {
               </thead>
               <tbody className="divide-y divide-[#E5E0D8]">
                 {filteredResults.map((u) => (
-                  <tr key={u.id} className="hover:bg-[#F5F3F0]/50">
+                  <tr
+                    key={u.id}
+                    onClick={() => setSelectedUser(u)}
+                    className="hover:bg-[#FFF1E7]/50 cursor-pointer transition-colors"
+                  >
                     <td className="py-3 px-5 font-medium text-[#171717] whitespace-nowrap">
                       {getUserDisplayName(u)}
                     </td>
@@ -307,6 +334,101 @@ export function UsersPage() {
           </div>
         )}
       </section>
+
+      {selectedUser && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#171717]/45"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="user-detail-title"
+          onClick={() => setSelectedUser(null)}
+        >
+          <div
+            className="w-full max-w-lg bg-white border border-[#E5E0D8] rounded-xl p-6"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#E5E0D8]">
+              <div>
+                <p className="text-xs font-medium text-[#C94F0A]">
+                  {getRoleLabel(selectedUser.role)} Account
+                </p>
+                <h2
+                  id="user-detail-title"
+                  className="mt-1 font-display text-lg font-semibold text-[#171717]"
+                >
+                  {getUserDisplayName(selectedUser)}
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedUser(null)}
+                aria-label="Close user details"
+                className="p-1.5 rounded-lg text-[#5C5852] hover:text-[#171717] hover:bg-[#F5F3F0]"
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <dl className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div className="sm:col-span-2">
+                <dt className="text-xs text-[#5C5852]">User UUID</dt>
+                <dd className="mt-1 flex items-center gap-2">
+                  <span className="font-mono text-xs text-[#171717] break-all">
+                    {selectedUser.id}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleCopyUuid(selectedUser.id)}
+                    aria-label="Copy UUID"
+                    className="p-1 rounded border border-[#E5E0D8] text-[#5C5852] hover:text-[#171717]"
+                  >
+                    {copiedId ? (
+                      <Check className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                    )}
+                  </button>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-[#5C5852]">Email</dt>
+                <dd className="mt-1 font-medium text-[#171717] break-all">
+                  {selectedUser.email}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-[#5C5852]">Phone</dt>
+                <dd className="mt-1 font-mono text-xs tabular-nums text-[#171717]">
+                  {selectedUser.phone_number || '—'}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-[#5C5852]">Status</dt>
+                <dd className="mt-1 text-[#171717]">
+                  {selectedUser.is_active ? 'Active & Verified' : 'Inactive'} ·{' '}
+                  {selectedUser.is_staff ? 'Staff' : 'Standard'}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs text-[#5C5852]">Created</dt>
+                <dd className="mt-1 font-mono text-xs tabular-nums text-[#171717]">
+                  {formatIsoDateTime(selectedUser.created_at)}
+                </dd>
+              </div>
+            </dl>
+
+            <div className="mt-6 pt-4 border-t border-[#E5E0D8] flex justify-end">
+              <button
+                type="button"
+                onClick={() => setSelectedUser(null)}
+                className="px-4 py-2 rounded-lg bg-[#171717] hover:bg-[#2E2D2B] text-white text-xs font-semibold transition-colors"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

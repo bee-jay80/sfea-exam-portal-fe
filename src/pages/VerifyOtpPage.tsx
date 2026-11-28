@@ -1,15 +1,24 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { AlertCircle, ArrowRight, CheckCircle2, Mail } from 'lucide-react';
+import {
+  AlertCircle,
+  ArrowRight,
+  CheckCircle2,
+  Mail,
+  RefreshCw,
+} from 'lucide-react';
 import { AuthLayout } from '../components/AuthLayout';
 import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
 import { parseApiError } from '../services/api';
 import { ParsedApiError } from '../types/auth';
 
 const OTP_LENGTH = 6;
+const RESEND_COOLDOWN_SECONDS = 60;
 
 export function VerifyOtpPage() {
-  const { verifyOtp, pendingVerificationEmail } = useAuth();
+  const { verifyOtp, resendOtp, pendingVerificationEmail } = useAuth();
+  const { showToast } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -17,14 +26,28 @@ export function VerifyOtpPage() {
     | { email?: string; detail?: string }
     | null;
   const displayEmail = navState?.email || pendingVerificationEmail;
-  const serverDetail = navState?.detail;
+  const [statusDetail, setStatusDetail] = useState<string | undefined>(
+    navState?.detail
+  );
 
   const [digits, setDigits] = useState<string[]>(Array(OTP_LENGTH).fill(''));
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isResending, setIsResending] = useState(false);
+  const [cooldown, setCooldown] = useState<number>(
+    navState?.detail ? RESEND_COOLDOWN_SECONDS : 0
+  );
   const [error, setError] = useState<ParsedApiError | null>(null);
   const inputRefs = useRef<Array<HTMLInputElement | null>>([]);
 
   const otpValue = digits.join('');
+
+  useEffect(() => {
+    if (cooldown <= 0) return;
+    const timer = window.setInterval(() => {
+      setCooldown((prev) => (prev <= 1 ? 0 : prev - 1));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [cooldown]);
 
   function handleDigitChange(index: number, raw: string) {
     const cleaned = raw.replace(/\D/g, '');
@@ -102,13 +125,21 @@ export function VerifyOtpPage() {
         },
         status: null,
         isNetworkError: false,
+        isRateLimited: false,
       });
       return;
     }
 
     setIsSubmitting(true);
     try {
-      await verifyOtp(otpValue);
+      const verifiedUser = await verifyOtp(otpValue);
+      showToast({
+        type: 'success',
+        title: 'Account verified',
+        description: `Welcome to SFEA Exam Portal, ${
+          verifiedUser.first_name || verifiedUser.email
+        }.`,
+      });
       navigate('/dashboard', { replace: true });
     } catch (err) {
       setError(parseApiError(err));
@@ -117,12 +148,38 @@ export function VerifyOtpPage() {
     }
   }
 
+  async function handleResend() {
+    if (cooldown > 0 || isResending) return;
+    setError(null);
+    setIsResending(true);
+    try {
+      const res = await resendOtp();
+      setStatusDetail(res.detail);
+      setCooldown(RESEND_COOLDOWN_SECONDS);
+      setDigits(Array(OTP_LENGTH).fill(''));
+      inputRefs.current[0]?.focus();
+      showToast({
+        type: 'success',
+        title: 'Code resent',
+        description: res.detail,
+      });
+    } catch (err) {
+      const parsed = parseApiError(err);
+      setError(parsed);
+      if (parsed.isRateLimited) {
+        setCooldown(RESEND_COOLDOWN_SECONDS);
+      }
+    } finally {
+      setIsResending(false);
+    }
+  }
+
   return (
     <AuthLayout
       title="Verify your email address"
       subtitle="Enter the six-digit verification code sent to your inbox to activate your account and sign in."
     >
-      {serverDetail && !error && (
+      {statusDetail && !error && (
         <div
           role="status"
           className="mb-5 p-3.5 rounded-lg bg-[#FFF1E7] border border-[#F2C9AF] flex items-start gap-2.5 text-sm text-[#171717]"
@@ -132,7 +189,7 @@ export function VerifyOtpPage() {
             aria-hidden="true"
           />
           <div>
-            <p className="font-medium">{serverDetail}</p>
+            <p className="font-medium">{statusDetail}</p>
             {displayEmail && (
               <p className="mt-0.5 text-xs text-[#5C5852]">
                 Sent to <span className="font-medium text-[#171717]">{displayEmail}</span>
@@ -142,7 +199,7 @@ export function VerifyOtpPage() {
         </div>
       )}
 
-      {!serverDetail && displayEmail && !error && (
+      {!statusDetail && displayEmail && !error && (
         <div className="mb-5 p-3.5 rounded-lg bg-[#F5F3F0] border border-[#E5E0D8] flex items-center gap-2.5 text-sm text-[#171717]">
           <Mail className="w-4 h-4 text-[#5C5852] shrink-0" aria-hidden="true" />
           <span>
@@ -204,18 +261,18 @@ export function VerifyOtpPage() {
             ))}
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#5C5852]">
-            <span>Code expires in 5 minutes</span>
+            <span>Code valid 5 minutes</span>
             <span aria-hidden="true">·</span>
-            <span>Maximum 5 verification attempts</span>
+            <span>Session valid 30 minutes</span>
             <span aria-hidden="true">·</span>
-            <span>Uses HTTP-only verification session cookie</span>
+            <span>Max 5 failed attempts</span>
           </div>
         </div>
 
         <button
           type="submit"
           disabled={isSubmitting || otpValue.length < OTP_LENGTH}
-          className="w-full py-2.5 px-4 rounded-lg bg-[#C94F0A] hover:bg-[#AD4207] disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C94F0A]"
+          className="w-full py-2.5 px-4 rounded-lg bg-[#C94F0A] hover:bg-[#A83F06] disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C94F0A]"
         >
           <span>
             {isSubmitting ? 'Verifying code...' : 'Verify & Activate Account'}
@@ -224,14 +281,38 @@ export function VerifyOtpPage() {
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           )}
         </button>
+
+        <div className="flex items-center justify-between gap-4 pt-1">
+          <span className="text-xs text-[#5C5852]">
+            Didn&apos;t receive the verification email?
+          </span>
+          <button
+            type="button"
+            onClick={handleResend}
+            disabled={cooldown > 0 || isResending}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C94F0A] hover:text-[#A83F06] disabled:text-[#8C867E] disabled:cursor-not-allowed whitespace-nowrap"
+          >
+            <RefreshCw
+              className={`w-3.5 h-3.5 ${isResending ? 'animate-spin' : ''}`}
+              aria-hidden="true"
+            />
+            <span className="tabular-nums">
+              {isResending
+                ? 'Resending...'
+                : cooldown > 0
+                ? `Resend in ${cooldown}s`
+                : 'Resend code'}
+            </span>
+          </button>
+        </div>
       </form>
 
-      <div className="mt-8 pt-6 border-t border-[#E5E0D8] space-y-2.5 text-sm text-[#5C5852]">
+      <div className="mt-7 pt-6 border-t border-[#E5E0D8] space-y-2.5 text-sm text-[#5C5852]">
         <p>
           Expired or missing verification session?{' '}
           <Link
             to="/register"
-            className="font-semibold text-[#C94F0A] hover:text-[#AD4207] underline underline-offset-4"
+            className="font-semibold text-[#C94F0A] hover:text-[#A83F06] underline underline-offset-4"
           >
             Register again
           </Link>

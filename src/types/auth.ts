@@ -22,9 +22,11 @@ export interface RegisterPayload {
   password: string;
 }
 
-export interface RegisterResponse {
+export interface DetailResponse {
   detail: string;
 }
+
+export type RegisterResponse = DetailResponse;
 
 export interface VerifyOtpPayload {
   otp: string;
@@ -44,6 +46,14 @@ export interface RefreshTokenResponse {
   access: string;
 }
 
+export interface ForgotPasswordPayload {
+  email: string;
+}
+
+export interface ResetPasswordPayload {
+  new_password: string;
+}
+
 export interface PaginatedResponse<T> {
   count: number;
   next: string | null;
@@ -56,4 +66,5 @@ export interface ParsedApiError {
   fieldErrors: Record<string, string[]>;
   status: number | null;
   isNetworkError: boolean;
+  isRateLimited: boolean;
 }

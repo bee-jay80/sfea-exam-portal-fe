@@ -1,0 +1,520 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R] /Count 6 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 3305 >>
+stream
+0.12 0.20 0.30 rg
+BT /F2 9 Tf 1 0 0 1 48 810 Tm (SFEA EXAM PORTAL  |  BACKEND API GUIDE) Tj ET
+0.72 0.78 0.84 RG 0.6 w
+48 800 m 547 800 l S
+0.35 0.40 0.46 rg
+BT /F1 8 Tf 1 0 0 1 48 28 Tm (Docker API base: http://localhost:8000) Tj ET
+BT /F1 8 Tf 1 0 0 1 491 28 Tm (Page 1) Tj ET
+0.06 0.28 0.43 rg
+BT /F2 26 Tf 1 0 0 1 48.0 774.0 Tm (SFEA EXAM PORTAL) Tj ET
+0.10 0.45 0.59 rg
+BT /F2 20 Tf 1 0 0 1 48.0 740.0 Tm (Backend API Documentation) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 10 Tf 1 0 0 1 48.0 703.0 Tm (Endpoint reference and functional guide for the Django REST API. This) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 10 Tf 1 0 0 1 48.0 689.2 Tm (document describes the routes currently registered in the backend and the) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 10 Tf 1 0 0 1 48.0 675.4 Tm (behavior implemented by their views and serializers.) Tj ET
+0.07 0.31 0.48 rg
+BT /F2 17 Tf 1 0 0 1 48.0 654.6 Tm (Docker / local development) Tj ET
+0.18 0.55 0.70 RG 1.2 w
+48 633.6000000000001 m 547 633.6000000000001 l S
+0.16 0.20 0.25 rg
+BT /F2 10 Tf 1 0 0 1 48.0 622.6 Tm (API origin) Tj ET
+0.94 0.96 0.97 rg
+48 589.4000000000001 499 25 re f
+0.12 0.22 0.29 rg
+BT /F3 8 Tf 1 0 0 1 58.0 591.4 Tm (http://localhost:8000) Tj ET
+0.16 0.20 0.25 rg
+BT /F2 10 Tf 1 0 0 1 48.0 575.4 Tm (Versioned API base) Tj ET
+0.94 0.96 0.97 rg
+48 542.2 499 25 re f
+0.12 0.22 0.29 rg
+BT /F3 8 Tf 1 0 0 1 58.0 544.2 Tm (http://localhost:8000/api/v1) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9.5 Tf 1 0 0 1 48.0 528.2 Tm (All paths in the endpoint reference are relative to the versioned API base) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9.5 Tf 1 0 0 1 48.0 515.1 Tm (unless stated otherwise. Docker Compose publishes container port 8000 on) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9.5 Tf 1 0 0 1 48.0 502.0 Tm (host port 8000.) Tj ET
+0.07 0.31 0.48 rg
+BT /F2 17 Tf 1 0 0 1 48.0 481.9 Tm (What the API currently provides) Tj ET
+0.18 0.55 0.70 RG 1.2 w
+48 460.87 m 547 460.87 l S
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 56.0 449.9 Tm (- Account registration with email verification, login, access-token refresh, and) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 56.0 437.4 Tm (authenticated profile/user listing.) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 56.0 422.0 Tm (- Email verification OTP delivery and resend, plus a password-reset OTP workflow with a) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 56.0 409.6 Tm (short-lived reset authorization cookie.) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 56.0 394.2 Tm (- Interactive Swagger UI, ReDoc, and a public OpenAPI schema.) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 56.0 378.8 Tm (- The organizations URL namespace is mounted, but it currently defines no HTTP endpoints.) Tj ET
+0.07 0.31 0.48 rg
+BT /F2 17 Tf 1 0 0 1 48.0 359.3 Tm (Quick start) Tj ET
+0.18 0.55 0.70 RG 1.2 w
+48 338.3499999999999 m 547 338.3499999999999 l S
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 48.0 327.3 Tm (Start the stack from the repository directory using Docker Compose, then use the API) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 48.0 314.9 Tm (origin above. For interactive endpoint details, open the API documentation pages below.) Tj ET
+0.94 0.96 0.97 rg
+48 267.5099999999999 499 38 re f
+0.12 0.22 0.29 rg
+BT /F3 8 Tf 1 0 0 1 58.0 282.5 Tm (docker compose up --build -d) Tj ET
+0.12 0.22 0.29 rg
+BT /F3 8 Tf 1 0 0 1 58.0 270.5 Tm (docker compose ps) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 4547 >>
+stream
+0.12 0.20 0.30 rg
+BT /F2 9 Tf 1 0 0 1 48 810 Tm (SFEA EXAM PORTAL  |  BACKEND API GUIDE) Tj ET
+0.72 0.78 0.84 RG 0.6 w
+48 800 m 547 800 l S
+0.35 0.40 0.46 rg
+BT /F1 8 Tf 1 0 0 1 48 28 Tm (Docker API base: http://localhost:8000) Tj ET
+BT /F1 8 Tf 1 0 0 1 491 28 Tm (Page 2) Tj ET
+0.07 0.31 0.48 rg
+BT /F2 17 Tf 1 0 0 1 48.0 770.0 Tm (Authentication and email verification) Tj ET
+0.18 0.55 0.70 RG 1.2 w
+48 749 m 547 749 l S
+0.07 0.31 0.48 rg
+BT /F2 12 Tf 1 0 0 1 48.0 734.0 Tm (POST  /auth/register/) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 48.0 716.0 Tm (Create a user account and queue an email verification code.) Tj ET
+0.08 0.38 0.47 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 700.6 Tm (Authentication: Public) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 688.6 Tm (Request: JSON: email \(required\), password \(minimum 8 characters\), optional first_name,) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 676.9 Tm (last_name, phone_number, and role \(student, teacher, instructor, or admin; defaults to) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 665.1 Tm (student\).) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 650.4 Tm (Success: 201: {"detail":"Account created. Verification email queued successfully."}; sets) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 638.7 Tm (HttpOnly otp_session cookie \(30-minute session\).) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 623.9 Tm (Other outcomes: 400 validation errors; 429 rate limit \(5 requests/hour per client IP\).) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 609.2 Tm (Behavior: New accounts are inactive until email verification. The one-time code expires) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 597.5 Tm (after 5 minutes.) Tj ET
+0.07 0.31 0.48 rg
+BT /F2 12 Tf 1 0 0 1 48.0 574.7 Tm (POST  /auth/login/) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 48.0 556.7 Tm (Authenticate an active account.) Tj ET
+0.08 0.38 0.47 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 541.3 Tm (Authentication: Public) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 529.3 Tm (Request: JSON: {"email":"student@example.com","password":"..."}) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 514.6 Tm (Success: 200: {"user":{...},"access":"<JWT>"}; sets HttpOnly refresh_token cookie \(7) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 502.9 Tm (days\).) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 488.1 Tm (Other outcomes: 400 for invalid credentials or input.) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 473.4 Tm (Behavior: The refresh token is returned in a cookie, not in the live JSON response.) Tj ET
+0.07 0.31 0.48 rg
+BT /F2 12 Tf 1 0 0 1 48.0 450.7 Tm (POST  /auth/token/refresh/) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 48.0 432.7 Tm (Issue a new access token using the refresh cookie.) Tj ET
+0.08 0.38 0.47 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 417.2 Tm (Authentication: Public; refresh cookie required) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 405.2 Tm (Request: No request body. Send the refresh_token cookie.) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 390.5 Tm (Success: 200: {"access":"<JWT>"}; refresh cookie is rotated when configured.) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 375.8 Tm (Other outcomes: 401 if the cookie is missing; invalid/expired token errors may be returned) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 364.1 Tm (by token validation.) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 349.3 Tm (Behavior: Access tokens last 60 minutes; refresh tokens last 7 days.) Tj ET
+0.07 0.31 0.48 rg
+BT /F2 12 Tf 1 0 0 1 48.0 326.6 Tm (POST  /auth/verify-otp/) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 48.0 308.6 Tm (Verify the registration email code and activate the account.) Tj ET
+0.08 0.38 0.47 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 293.2 Tm (Authentication: Public; otp_session cookie required) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 281.2 Tm (Request: JSON: {"otp":"123456"} \(exactly 6 digits\).) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 266.4 Tm (Success: 200: {"user":{...},"access":"<JWT>"}; sets refresh_token cookie and clears) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 254.7 Tm (otp_session.) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 240.0 Tm (Other outcomes: 400 for invalid, expired, used, or exhausted OTP/session.) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 225.3 Tm (Behavior: Success automatically signs the user in. OTP verification allows at most 5) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 213.5 Tm (failed attempts.) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 3597 >>
+stream
+0.12 0.20 0.30 rg
+BT /F2 9 Tf 1 0 0 1 48 810 Tm (SFEA EXAM PORTAL  |  BACKEND API GUIDE) Tj ET
+0.72 0.78 0.84 RG 0.6 w
+48 800 m 547 800 l S
+0.35 0.40 0.46 rg
+BT /F1 8 Tf 1 0 0 1 48 28 Tm (Docker API base: http://localhost:8000) Tj ET
+BT /F1 8 Tf 1 0 0 1 491 28 Tm (Page 3) Tj ET
+0.07 0.31 0.48 rg
+BT /F2 17 Tf 1 0 0 1 48.0 770.0 Tm (OTP resend and password-reset request) Tj ET
+0.18 0.55 0.70 RG 1.2 w
+48 749 m 547 749 l S
+0.07 0.31 0.48 rg
+BT /F2 12 Tf 1 0 0 1 48.0 734.0 Tm (POST  /auth/resend-otp/) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 48.0 716.0 Tm (Resend an email-verification code for the current registration session.) Tj ET
+0.08 0.38 0.47 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 700.6 Tm (Authentication: Public; otp_session cookie required) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 688.6 Tm (Request: No request body.) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 673.9 Tm (Success: 200: {"detail":"A new verification code has been sent."}; updates the session) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 662.1 Tm (cookie with its remaining lifetime.) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 647.4 Tm (Other outcomes: 400 for missing/expired/already-verified session; 429 for resend cooldown) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 635.7 Tm (or rate limit.) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 620.9 Tm (Behavior: Cooldown: 60 seconds. Limits: 1/minute and 5/hour per client IP.) Tj ET
+0.07 0.31 0.48 rg
+BT /F2 12 Tf 1 0 0 1 48.0 598.2 Tm (POST  /auth/password/forgot/) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 48.0 580.2 Tm (Request a password-reset code.) Tj ET
+0.08 0.38 0.47 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 564.8 Tm (Authentication: Public) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 552.8 Tm (Request: JSON: {"email":"student@example.com"}) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 538.0 Tm (Success: 200: {"detail":"If an active account uses that email, a password reset code has) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 526.3 Tm (been sent."}; sets HttpOnly password_reset_session cookie.) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 511.6 Tm (Other outcomes: 400 invalid email/input; 429 rate limit \(5 requests/hour per client IP\).) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 496.9 Tm (Behavior: The same message is returned whether or not an active account matches the email,) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 485.1 Tm (to reduce account enumeration. OTP expires after 5 minutes; session lasts 30 minutes.) Tj ET
+0.07 0.31 0.48 rg
+BT /F2 12 Tf 1 0 0 1 48.0 462.4 Tm (POST  /auth/password/resend-otp/) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 48.0 444.4 Tm (Resend a password-reset code.) Tj ET
+0.08 0.38 0.47 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 429.0 Tm (Authentication: Public; password_reset_session cookie required) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 417.0 Tm (Request: No request body.) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 402.2 Tm (Success: 200: {"detail":"If the reset session is valid and eligible, a new password reset) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 390.5 Tm (code will be sent."}) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 375.8 Tm (Other outcomes: 429 when the IP-based resend limits are exceeded.) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 361.1 Tm (Behavior: The response remains generic for missing, expired, ineligible, or cooldown) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 349.3 Tm (sessions. Limits: 1/minute and 5/hour per client IP; 60-second cooldown.) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 4357 >>
+stream
+0.12 0.20 0.30 rg
+BT /F2 9 Tf 1 0 0 1 48 810 Tm (SFEA EXAM PORTAL  |  BACKEND API GUIDE) Tj ET
+0.72 0.78 0.84 RG 0.6 w
+48 800 m 547 800 l S
+0.35 0.40 0.46 rg
+BT /F1 8 Tf 1 0 0 1 48 28 Tm (Docker API base: http://localhost:8000) Tj ET
+BT /F1 8 Tf 1 0 0 1 491 28 Tm (Page 4) Tj ET
+0.07 0.31 0.48 rg
+BT /F2 17 Tf 1 0 0 1 48.0 770.0 Tm (Password reset and account endpoints) Tj ET
+0.18 0.55 0.70 RG 1.2 w
+48 749 m 547 749 l S
+0.07 0.31 0.48 rg
+BT /F2 12 Tf 1 0 0 1 48.0 734.0 Tm (POST  /auth/password/verify-otp/) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 48.0 716.0 Tm (Verify the password-reset OTP and authorize a password change.) Tj ET
+0.08 0.38 0.47 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 700.6 Tm (Authentication: Public; password_reset_session cookie required) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 688.6 Tm (Request: JSON: {"otp":"123456"} \(exactly 6 digits\).) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 673.9 Tm (Success: 200: {"detail":"OTP verified. You can now reset your password."}; sets HttpOnly) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 662.1 Tm (password_reset_authorization cookie \(10 minutes\) and clears the reset-session cookie.) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 647.4 Tm (Other outcomes: 400 for invalid/expired OTP, invalid session, or expired reset session.) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 632.7 Tm (Behavior: Authorization cookie is scoped to /api/v1/auth/password/reset/.) Tj ET
+0.07 0.31 0.48 rg
+BT /F2 12 Tf 1 0 0 1 48.0 609.9 Tm (POST  /auth/password/reset/) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 48.0 591.9 Tm (Set the new account password using the verified authorization cookie.) Tj ET
+0.08 0.38 0.47 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 576.5 Tm (Authentication: Public; password_reset_authorization cookie required) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 564.5 Tm (Request: JSON: {"new_password":"Choose-a-strong-password"} \(minimum 8 characters; Django) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 552.8 Tm (password validators also apply\).) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 538.0 Tm (Success: 200: {"detail":"Password has been reset successfully."}; clears the authorization) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 526.3 Tm (cookie.) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 511.6 Tm (Other outcomes: 400 for invalid input or password policy; 401 for missing, invalid, or) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 499.9 Tm (expired authorization.) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 485.1 Tm (Behavior: The authorization is single-use and expires after 10 minutes.) Tj ET
+0.07 0.31 0.48 rg
+BT /F2 12 Tf 1 0 0 1 48.0 462.4 Tm (GET  /auth/me/) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 48.0 444.4 Tm (Return the authenticated user profile.) Tj ET
+0.08 0.38 0.47 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 429.0 Tm (Authentication: Bearer access token) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 417.0 Tm (Request: Header: Authorization: Bearer <access-token>.) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 402.2 Tm (Success: 200: user object \(fields below\).) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 387.5 Tm (Other outcomes: 401 if unauthenticated or token invalid.) Tj ET
+0.07 0.31 0.48 rg
+BT /F2 12 Tf 1 0 0 1 48.0 364.8 Tm (GET  /auth/users/) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 48.0 346.8 Tm (List users for authenticated callers.) Tj ET
+0.08 0.38 0.47 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 331.4 Tm (Authentication: Bearer access token) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 319.4 Tm (Request: Header: Authorization: Bearer <access-token>. Optional query: page \(1-based page) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 307.6 Tm (number\).) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 292.9 Tm (Success: 200: paginated response containing count, next, previous, and results. Default) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 281.2 Tm (page size: 20.) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 266.4 Tm (Other outcomes: 401 if unauthenticated or token invalid.) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 251.7 Tm (Behavior: Any authenticated user can call this endpoint; the current view does not) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 240.0 Tm (restrict it to staff/admin roles.) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 12 0 R >>
+endobj
+14 0 obj
+<< /Length 3679 >>
+stream
+0.12 0.20 0.30 rg
+BT /F2 9 Tf 1 0 0 1 48 810 Tm (SFEA EXAM PORTAL  |  BACKEND API GUIDE) Tj ET
+0.72 0.78 0.84 RG 0.6 w
+48 800 m 547 800 l S
+0.35 0.40 0.46 rg
+BT /F1 8 Tf 1 0 0 1 48 28 Tm (Docker API base: http://localhost:8000) Tj ET
+BT /F1 8 Tf 1 0 0 1 491 28 Tm (Page 5) Tj ET
+0.07 0.31 0.48 rg
+BT /F2 17 Tf 1 0 0 1 48.0 770.0 Tm (Data shapes and client integration) Tj ET
+0.18 0.55 0.70 RG 1.2 w
+48 749 m 547 749 l S
+0.07 0.31 0.48 rg
+BT /F2 12 Tf 1 0 0 1 48.0 734.0 Tm (User object) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 48.0 716.0 Tm (The profile object contains: id, email, first_name, last_name, phone_number, role,) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 48.0 703.6 Tm (is_active, is_staff, created_at, and updated_at. The password and email-verification flag) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 48.0 691.2 Tm (are not exposed by this serializer.) Tj ET
+0.07 0.31 0.48 rg
+BT /F2 12 Tf 1 0 0 1 48.0 671.7 Tm (Example requests) Tj ET
+0.94 0.96 0.97 rg
+48 595.7400000000001 499 64 re f
+0.12 0.22 0.29 rg
+BT /F3 8 Tf 1 0 0 1 58.0 636.7 Tm (POST http://localhost:8000/api/v1/auth/register/) Tj ET
+0.12 0.22 0.29 rg
+BT /F3 8 Tf 1 0 0 1 58.0 624.7 Tm (Content-Type: application/json) Tj ET
+0.12 0.22 0.29 rg
+BT /F3 8 Tf 1 0 0 1 58.0 612.7 Tm () Tj ET
+0.12 0.22 0.29 rg
+BT /F3 8 Tf 1 0 0 1 58.0 600.7 Tm ({"email":"student@example.com","password":"Choose-a-strong-password","first_name":"Ada","last_name":"Lovelace","role":"student"}) Tj ET
+0.94 0.96 0.97 rg
+48 552.7400000000001 499 38 re f
+0.12 0.22 0.29 rg
+BT /F3 8 Tf 1 0 0 1 58.0 567.7 Tm (GET http://localhost:8000/api/v1/auth/me/) Tj ET
+0.12 0.22 0.29 rg
+BT /F3 8 Tf 1 0 0 1 58.0 555.7 Tm (Authorization: Bearer <access-token>) Tj ET
+0.07 0.31 0.48 rg
+BT /F2 12 Tf 1 0 0 1 48.0 535.7 Tm (Cookie and token notes) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 56.0 517.7 Tm (- Access token: returned in JSON; send it as Authorization: Bearer <token> for) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 56.0 505.3 Tm (authenticated endpoints.) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 56.0 489.9 Tm (- refresh_token: HttpOnly cookie, scoped to /api/v1/auth/token/refresh/, lasts 7 days;) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 56.0 477.5 Tm (refresh-token rotation is enabled.) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 56.0 462.1 Tm (- otp_session and password_reset_session: HttpOnly temporary flow cookies; sessions last) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 56.0 449.6 Tm (up to 30 minutes.) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 56.0 434.2 Tm (- password_reset_authorization: HttpOnly, reset-only cookie; lasts 10 minutes and is) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 56.0 421.8 Tm (cleared after successful use.) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 56.0 406.4 Tm (- Cookies use SameSite=Lax. Secure is enabled when Django DEBUG is false. Browser clients) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 56.0 394.0 Tm (may need credentials-enabled CORS configuration for cross-origin calls.) Tj ET
+0.07 0.31 0.48 rg
+BT /F2 12 Tf 1 0 0 1 48.0 374.5 Tm (Throttling and OTP rules) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 56.0 356.5 Tm (- Registration and password-reset requests: 5 per hour per client IP.) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 56.0 341.1 Tm (- OTP resend endpoints: 1 per minute and 5 per hour per client IP, plus a 60-second) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 56.0 328.7 Tm (session cooldown.) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 56.0 313.3 Tm (- OTP format is six decimal digits; each code is valid for 5 minutes and verification) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 56.0 300.9 Tm (stops after 5 failed attempts.) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 14 0 R >>
+endobj
+16 0 obj
+<< /Length 3375 >>
+stream
+0.12 0.20 0.30 rg
+BT /F2 9 Tf 1 0 0 1 48 810 Tm (SFEA EXAM PORTAL  |  BACKEND API GUIDE) Tj ET
+0.72 0.78 0.84 RG 0.6 w
+48 800 m 547 800 l S
+0.35 0.40 0.46 rg
+BT /F1 8 Tf 1 0 0 1 48 28 Tm (Docker API base: http://localhost:8000) Tj ET
+BT /F1 8 Tf 1 0 0 1 491 28 Tm (Page 6) Tj ET
+0.07 0.31 0.48 rg
+BT /F2 17 Tf 1 0 0 1 48.0 770.0 Tm (API docs, status behavior, and scope) Tj ET
+0.18 0.55 0.70 RG 1.2 w
+48 749 m 547 749 l S
+0.07 0.31 0.48 rg
+BT /F2 12 Tf 1 0 0 1 48.0 734.0 Tm (Documentation and administrative routes) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 56.0 716.0 Tm (- Swagger UI: http://localhost:8000/api/docs/) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 56.0 700.6 Tm (- ReDoc: http://localhost:8000/api/redoc/) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 56.0 685.2 Tm (- OpenAPI schema: http://localhost:8000/api/schema/) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 56.0 669.7 Tm (- Django administration: http://localhost:8000/admin/ \(web admin, not a versioned API) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 56.0 657.3 Tm (endpoint\).) Tj ET
+0.07 0.31 0.48 rg
+BT /F2 12 Tf 1 0 0 1 48.0 637.9 Tm (Authentication defaults) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 48.0 619.9 Tm (The API uses JWT Bearer authentication by default and requires an authenticated user) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 48.0 607.5 Tm (unless an endpoint explicitly allows public access. Account registration, login,) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 48.0 595.1 Tm (OTP/password-reset flows, and refresh are public endpoints; /auth/me/ and /auth/users/) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 48.0 582.6 Tm (require a valid access token.) Tj ET
+0.07 0.31 0.48 rg
+BT /F2 12 Tf 1 0 0 1 48.0 563.2 Tm (Organizations API status) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 48.0 545.2 Tm (The project mounts /api/v1/organizations/, but apps/organizations/urls.py currently) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 48.0 532.8 Tm (contains no route declarations. No organization API operations are exposed at this time.) Tj ET
+0.07 0.31 0.48 rg
+BT /F2 12 Tf 1 0 0 1 48.0 513.4 Tm (Implementation note) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 48.0 495.4 Tm (The generated OpenAPI response schema for login/OTP verification may describe a refresh) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 48.0 483.0 Tm (property in JSON. The implemented views return the access token and user in JSON and place) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 48.0 470.5 Tm (the refresh token in the HttpOnly refresh_token cookie. This guide documents the live view) Tj ET
+0.16 0.20 0.25 rg
+BT /F1 9 Tf 1 0 0 1 48.0 458.1 Tm (behavior.) Tj ET
+0.07 0.31 0.48 rg
+BT /F2 12 Tf 1 0 0 1 48.0 438.7 Tm (Recommended verification) Tj ET
+0.94 0.96 0.97 rg
+48 375.7000000000004 499 51 re f
+0.12 0.22 0.29 rg
+BT /F3 8 Tf 1 0 0 1 58.0 403.7 Tm (docker compose ps) Tj ET
+0.12 0.22 0.29 rg
+BT /F3 8 Tf 1 0 0 1 58.0 391.7 Tm (# Browse: http://localhost:8000/api/docs/) Tj ET
+0.12 0.22 0.29 rg
+BT /F3 8 Tf 1 0 0 1 58.0 379.7 Tm (# Inspect schema: http://localhost:8000/api/schema/) Tj ET
+0.38 0.42 0.46 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 363.7 Tm (This reference reflects the backend routes and settings inspected when generated. Check) Tj ET
+0.38 0.42 0.46 rg
+BT /F1 8.5 Tf 1 0 0 1 48.0 352.0 Tm (the live OpenAPI schema and configured environment for deployment-specific behavior.) Tj ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 16 0 R >>
+endobj
+xref
+0 18
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000155 00000 n 
+0000000252 00000 n 
+0000000354 00000 n 
+0000000449 00000 n 
+0000003806 00000 n 
+0000003952 00000 n 
+0000008551 00000 n 
+0000008697 00000 n 
+0000012347 00000 n 
+0000012495 00000 n 
+0000016905 00000 n 
+0000017053 00000 n 
+0000020785 00000 n 
+0000020933 00000 n 
+0000024361 00000 n 
+trailer
+<< /Size 18 /Root 1 0 R >>
+startxref
+24509
+%%EOF

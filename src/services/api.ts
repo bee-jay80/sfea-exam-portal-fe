@@ -6,8 +6,9 @@ import axios, {
 import { API_BASE_URL } from '../config/apiConfig';
 import { ParsedApiError, RefreshTokenResponse } from '../types/auth';
 
-// Access token lives strictly in memory per API security spec.
-// Refresh token & otp_session are HTTP-only cookies managed by the browser.
+// Access token lives strictly in memory per API security specification.
+// refresh_token, otp_session, password_reset_session, and
+// password_reset_authorization are HttpOnly cookies managed by the browser.
 let inMemoryAccessToken: string | null = null;
 let sessionExpiredHandler: (() => void) | null = null;
 
@@ -27,7 +28,12 @@ const PUBLIC_AUTH_PATHS = [
   '/auth/login/',
   '/auth/register/',
   '/auth/verify-otp/',
+  '/auth/resend-otp/',
   '/auth/token/refresh/',
+  '/auth/password/forgot/',
+  '/auth/password/resend-otp/',
+  '/auth/password/verify-otp/',
+  '/auth/password/reset/',
 ];
 
 function isPublicAuthPath(url?: string): boolean {
@@ -113,7 +119,9 @@ api.interceptors.response.use(
         setAccessToken(newAccessToken);
         notifySubscribers(newAccessToken);
 
-        originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
+        originalRequest.headers.Authorization = `Bearer ${newTokenOrFallback(
+          newAccessToken
+        )}`;
         return api(originalRequest);
       } catch (refreshError) {
         setAccessToken(null);
@@ -131,24 +139,29 @@ api.interceptors.response.use(
   }
 );
 
+function newTokenOrFallback(token: string): string {
+  return token;
+}
+
 export function parseApiError(error: unknown): ParsedApiError {
   if (axios.isAxiosError(error)) {
     if (!error.response) {
       return {
-        message: `Unable to reach the local backend server at ${API_BASE_URL}. Confirm that the Django server is running and CORS/credentials are enabled.`,
+        message: `Unable to reach the local backend server at ${API_BASE_URL}. Confirm that the Django/Docker stack is running and credentials-enabled CORS is configured.`,
         fieldErrors: {},
         status: null,
         isNetworkError: true,
+        isRateLimited: false,
       };
     }
 
     const status = error.response.status;
+    const isRateLimited = status === 429;
     const data = error.response.data;
     const fieldErrors: Record<string, string[]> = {};
     let message = '';
 
     if (typeof data === 'string' && data.trim().length > 0) {
-      // Avoid dumping full HTML Django debug pages into the UI
       if (data.trim().startsWith('<')) {
         message = `Server returned HTTP ${status}. Check backend logs for details.`;
       } else {
@@ -179,10 +192,18 @@ export function parseApiError(error: unknown): ParsedApiError {
 
       if (!message) {
         const firstFieldMsg = Object.values(fieldErrors)[0]?.[0];
-        message =
-          firstFieldMsg ||
-          `Request failed with status ${status}. Please review the form and try again.`;
+        if (firstFieldMsg) {
+          message = firstFieldMsg;
+        } else if (isRateLimited) {
+          message =
+            'Too many requests. Please wait for the cooldown period before trying again.';
+        } else {
+          message = `Request failed with status ${status}. Please review your input and try again.`;
+        }
       }
+    } else if (isRateLimited) {
+      message =
+        'Too many requests. Please wait for the cooldown period before trying again.';
     } else {
       message = `Request failed with status ${status}.`;
     }
@@ -192,6 +213,7 @@ export function parseApiError(error: unknown): ParsedApiError {
       fieldErrors,
       status,
       isNetworkError: false,
+      isRateLimited,
     };
   }
 
@@ -203,5 +225,6 @@ export function parseApiError(error: unknown): ParsedApiError {
     fieldErrors: {},
     status: null,
     isNetworkError: false,
+    isRateLimited: false,
   };
 }

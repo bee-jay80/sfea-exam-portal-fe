@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { BookOpen, ExternalLink } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowLeft, BookOpen, ExternalLink } from 'lucide-react';
 import { API_BASE_URL, API_DOCS_URL } from '../config/apiConfig';
 
 interface AuthLayoutProps {
@@ -18,14 +19,26 @@ export function AuthLayout({ title, subtitle, children }: AuthLayoutProps) {
     <div className="min-h-screen bg-[#F5F3F0] text-[#171717] flex flex-col">
       <header className="w-full border-b border-[#E5E0D8] bg-white">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-8">
-          <span className="font-display text-lg font-bold tracking-tight text-[#171717] whitespace-nowrap shrink-0">
-            SFEA Exam Portal
-          </span>
-          <nav className="hidden sm:flex items-center gap-6 text-sm font-medium text-[#5C5852]">
-            <span className="whitespace-nowrap shrink-0">
-              Sound Foundation Edtech Academy
+          <Link
+            to="/"
+            className="flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-[#171717] whitespace-nowrap shrink-0"
+          >
+            <span className="w-7 h-7 rounded-lg bg-[#C94F0A] text-white font-display font-bold text-xs flex items-center justify-center">
+              SF
             </span>
+            <span>SFEA Exam Portal</span>
+          </Link>
+
+          <nav className="hidden sm:flex items-center gap-6 text-sm font-medium text-[#5C5852]">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 hover:text-[#171717] transition-colors whitespace-nowrap shrink-0"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Back to Home</span>
+            </Link>
           </nav>
+
           <a
             href={API_DOCS_URL}
             target="_blank"
@@ -79,11 +92,11 @@ export function AuthLayout({ title, subtitle, children }: AuthLayoutProps) {
                 Academic integrity through structured assessment.
               </h2>
               <p className="mt-3 text-sm text-[#F5F3F0]/85 leading-relaxed">
-                Unified access for students, teachers, instructors, and academy
-                administrators across Sound Foundation Edtech Academy.
+                Unified access for JAMB/WAEC candidates, technology trainees,
+                teachers, instructors, and academy administrators.
               </p>
               <div className="mt-6 pt-5 border-t border-white/15 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#FFF1E7]/85 font-mono">
-                <span>JWT + HTTP-Only Session</span>
+                <span>JWT + HttpOnly Session</span>
                 <span aria-hidden="true">·</span>
                 <span>{API_BASE_URL}</span>
               </div>

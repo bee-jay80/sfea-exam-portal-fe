@@ -3,11 +3,13 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AlertCircle, ArrowRight, Eye, EyeOff, Info } from 'lucide-react';
 import { AuthLayout } from '../components/AuthLayout';
 import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
 import { parseApiError } from '../services/api';
 import { ParsedApiError } from '../types/auth';
 
 export function LoginPage() {
   const { login, sessionNotice, clearSessionNotice } = useAuth();
+  const { showToast } = useToast();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -16,7 +18,6 @@ export function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<ParsedApiError | null>(null);
-  const [showResetNotice, setShowResetNotice] = useState(false);
 
   const fromPath =
     (location.state as { from?: { pathname?: string } } | null)?.from
@@ -37,13 +38,21 @@ export function LoginPage() {
         },
         status: null,
         isNetworkError: false,
+        isRateLimited: false,
       });
       return;
     }
 
     setIsSubmitting(true);
     try {
-      await login({ email: trimmedEmail, password });
+      const signedInUser = await login({ email: trimmedEmail, password });
+      showToast({
+        type: 'success',
+        title: 'Signed in successfully',
+        description: `Welcome back, ${
+          signedInUser.first_name || signedInUser.email
+        }.`,
+      });
       navigate(fromPath, { replace: true });
     } catch (err) {
       setError(parseApiError(err));
@@ -55,7 +64,7 @@ export function LoginPage() {
   return (
     <AuthLayout
       title="Sign in to your account"
-      subtitle="Access your role-based examination workspace using your registered academy email."
+      subtitle="Access your role-based examination workspace using your verified SFEA email."
     >
       {sessionNotice && (
         <div
@@ -121,13 +130,12 @@ export function LoginPage() {
             >
               Password
             </label>
-            <button
-              type="button"
-              onClick={() => setShowResetNotice((prev) => !prev)}
-              className="text-xs font-medium text-[#5C5852] hover:text-[#C94F0A] transition-colors whitespace-nowrap shrink-0"
+            <Link
+              to="/forgot-password"
+              className="text-xs font-medium text-[#C94F0A] hover:text-[#A83F06] transition-colors whitespace-nowrap shrink-0"
             >
               Forgot password?
-            </button>
+            </Link>
           </div>
           <div className="relative">
             <input
@@ -165,18 +173,10 @@ export function LoginPage() {
           ))}
         </div>
 
-        {showResetNotice && (
-          <div className="p-3 rounded-lg bg-[#F5F3F0] border border-[#E5E0D8] text-xs text-[#5C5852] leading-relaxed">
-            Self-service password reset is awaiting backend API implementation.
-            Contact your academy administrator if you cannot access your
-            account.
-          </div>
-        )}
-
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-2.5 px-4 rounded-lg bg-[#C94F0A] hover:bg-[#AD4207] disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C94F0A]"
+          className="w-full py-2.5 px-4 rounded-lg bg-[#C94F0A] hover:bg-[#A83F06] disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C94F0A]"
         >
           <span>{isSubmitting ? 'Signing in...' : 'Sign In'}</span>
           {!isSubmitting && (
@@ -190,13 +190,13 @@ export function LoginPage() {
           New to SFEA Exam Portal?{' '}
           <Link
             to="/register"
-            className="font-semibold text-[#C94F0A] hover:text-[#AD4207] underline underline-offset-4"
+            className="font-semibold text-[#C94F0A] hover:text-[#A83F06] underline underline-offset-4"
           >
             Create an account
           </Link>
         </p>
         <p className="text-[#5C5852]">
-          Already registered and waiting for verification?{' '}
+          Waiting for email verification?{' '}
           <Link
             to="/verify-otp"
             className="font-medium text-[#171717] hover:text-[#C94F0A] underline underline-offset-4"

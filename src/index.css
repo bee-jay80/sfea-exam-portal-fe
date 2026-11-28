@@ -6,7 +6,7 @@
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --color-sfea-orange: #C94F0A;
-  --color-sfea-orange-hover: #AD4207;
+  --color-sfea-orange-hover: #A83F06;
   --color-sfea-pale-orange: #FFF1E7;
   --color-sfea-black: #171717;
   --color-sfea-warm-grey: #F5F3F0;
@@ -19,6 +19,7 @@
     font-family: var(--font-sans);
     background-color: #F5F3F0;
     color: #171717;
+    scroll-behavior: smooth;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -37,6 +38,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

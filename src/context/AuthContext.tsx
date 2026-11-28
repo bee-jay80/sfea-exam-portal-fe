@@ -13,6 +13,7 @@ import {
 } from '../services/api';
 import { authService } from '../services/authService';
 import {
+  DetailResponse,
   LoginPayload,
   RegisterPayload,
   RegisterResponse,
@@ -29,6 +30,7 @@ interface AuthContextValue {
   login: (payload: LoginPayload) => Promise<User>;
   register: (payload: RegisterPayload) => Promise<RegisterResponse>;
   verifyOtp: (otp: string) => Promise<User>;
+  resendOtp: () => Promise<DetailResponse>;
   refreshProfile: () => Promise<User>;
   refreshSessionToken: () => Promise<string>;
   signOutLocal: () => void;
@@ -141,6 +143,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     [updatePendingEmail]
   );
 
+  const resendOtp = useCallback(async (): Promise<DetailResponse> => {
+    return authService.resendOtp();
+  }, []);
+
   const refreshProfile = useCallback(async (): Promise<User> => {
     const currentUser = await authService.getMe();
     setUser(currentUser);
@@ -170,6 +176,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       login,
       register,
       verifyOtp,
+      resendOtp,
       refreshProfile,
       refreshSessionToken,
       signOutLocal,
@@ -183,6 +190,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       login,
       register,
       verifyOtp,
+      resendOtp,
       refreshProfile,
       refreshSessionToken,
       signOutLocal,

@@ -1,15 +1,18 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   AlertCircle,
   Check,
   CheckCircle2,
   Copy,
   KeyRound,
+  Lock,
   RefreshCw,
   ShieldAlert,
 } from 'lucide-react';
 import { AwaitingApiNotice } from '../components/AwaitingApiNotice';
 import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
 import { parseApiError } from '../services/api';
 import {
   formatIsoDateTime,
@@ -19,6 +22,7 @@ import {
 
 export function ProfilePage() {
   const { user, refreshProfile, refreshSessionToken } = useAuth();
+  const { showToast } = useToast();
   const [syncing, setSyncing] = useState(false);
   const [rotating, setRotating] = useState(false);
   const [copiedId, setCopiedId] = useState(false);
@@ -34,15 +38,12 @@ export function ProfilePage() {
     setFeedback(null);
     try {
       await refreshProfile();
-      setFeedback({
-        type: 'success',
-        message: 'Profile synchronized with GET /api/v1/auth/me/.',
-      });
+      const message = 'Profile synchronized with GET /api/v1/auth/me/.';
+      setFeedback({ type: 'success', message });
+      showToast({ type: 'success', title: 'Profile synced', description: message });
     } catch (err) {
-      setFeedback({
-        type: 'error',
-        message: parseApiError(err).message,
-      });
+      const message = parseApiError(err).message;
+      setFeedback({ type: 'error', message });
     } finally {
       setSyncing(false);
     }
@@ -53,16 +54,13 @@ export function ProfilePage() {
     setFeedback(null);
     try {
       await refreshSessionToken();
-      setFeedback({
-        type: 'success',
-        message:
-          'Access token refreshed in memory via POST /api/v1/auth/token/refresh/.',
-      });
+      const message =
+        'Access token refreshed in memory via POST /api/v1/auth/token/refresh/.';
+      setFeedback({ type: 'success', message });
+      showToast({ type: 'success', title: 'Token refreshed', description: message });
     } catch (err) {
-      setFeedback({
-        type: 'error',
-        message: parseApiError(err).message,
-      });
+      const message = parseApiError(err).message;
+      setFeedback({ type: 'error', message });
     } finally {
       setRotating(false);
     }
@@ -73,6 +71,7 @@ export function ProfilePage() {
     try {
       await navigator.clipboard.writeText(user.id);
       setCopiedId(true);
+      showToast({ type: 'info', title: 'User UUID copied to clipboard' });
       setTimeout(() => setCopiedId(false), 1800);
     } catch {
       // Clipboard unavailable
@@ -84,7 +83,7 @@ export function ProfilePage() {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#171717] tracking-tight">
-            My Profile
+            Profile & Security
           </h1>
           <p className="mt-1.5 text-sm text-[#5C5852]">
             Authenticated identity attributes returned by{' '}
@@ -103,14 +102,16 @@ export function ProfilePage() {
             className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-[#E5E0D8] bg-white hover:bg-[#F5F3F0] disabled:opacity-60 text-xs font-semibold text-[#171717] transition-colors whitespace-nowrap"
           >
             <KeyRound className="w-3.5 h-3.5 text-[#5C5852]" aria-hidden="true" />
-            <span>{rotating ? 'Refreshing token...' : 'Refresh Access Token'}</span>
+            <span>
+              {rotating ? 'Refreshing token...' : 'Refresh Access Token'}
+            </span>
           </button>
 
           <button
             type="button"
             onClick={handleSyncProfile}
             disabled={syncing || rotating}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#C94F0A] hover:bg-[#AD4207] disabled:opacity-60 text-white text-xs font-semibold transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#C94F0A] hover:bg-[#A83F06] disabled:opacity-60 text-white text-xs font-semibold transition-colors whitespace-nowrap"
           >
             <RefreshCw
               className={`w-3.5 h-3.5 ${syncing ? 'animate-spin' : ''}`}
@@ -157,12 +158,18 @@ export function ProfilePage() {
           <div className="flex items-center gap-2 text-sm font-medium">
             {user.is_active ? (
               <span className="inline-flex items-center gap-1.5 text-emerald-800">
-                <CheckCircle2 className="w-4 h-4 text-emerald-700" aria-hidden="true" />
+                <CheckCircle2
+                  className="w-4 h-4 text-emerald-700"
+                  aria-hidden="true"
+                />
                 <span>Verified & Active</span>
               </span>
             ) : (
               <span className="inline-flex items-center gap-1.5 text-amber-800">
-                <ShieldAlert className="w-4 h-4 text-amber-700" aria-hidden="true" />
+                <ShieldAlert
+                  className="w-4 h-4 text-amber-700"
+                  aria-hidden="true"
+                />
                 <span>Inactive</span>
               </span>
             )}
@@ -183,7 +190,10 @@ export function ProfilePage() {
                 className="p-1 rounded border border-[#E5E0D8] text-[#5C5852] hover:text-[#171717] hover:bg-[#F5F3F0] shrink-0"
               >
                 {copiedId ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
+                  <Check
+                    className="w-3.5 h-3.5 text-emerald-700"
+                    aria-hidden="true"
+                  />
                 ) : (
                   <Copy className="w-3.5 h-3.5" aria-hidden="true" />
                 )}
@@ -245,12 +255,34 @@ export function ProfilePage() {
         </dl>
       </section>
 
+      <section className="bg-white border border-[#E5E0D8] rounded-xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-start gap-3">
+          <Lock className="w-5 h-5 text-[#C94F0A] shrink-0 mt-0.5" aria-hidden="true" />
+          <div>
+            <h2 className="font-display text-base font-semibold text-[#171717]">
+              Password Reset via Email OTP
+            </h2>
+            <p className="mt-1 text-sm text-[#5C5852]">
+              Need to update your password? Use the active backend OTP reset
+              workflow (/api/v1/auth/password/forgot/).
+            </p>
+          </div>
+        </div>
+
+        <Link
+          to="/forgot-password"
+          className="px-4 py-2 rounded-lg border border-[#E5E0D8] bg-white hover:bg-[#FFF1E7] text-xs font-semibold text-[#171717] transition-colors whitespace-nowrap shrink-0 self-start sm:self-center"
+        >
+          Reset Password
+        </Link>
+      </section>
+
       <AwaitingApiNotice
-        title="Profile Editing & Account Security Endpoints Pending"
-        description="Self-service profile updates, password reset flows, and server-side refresh cookie revocation (logout) are not yet exposed by the backend REST API."
+        title="Profile Editing & Server Logout Endpoints Pending"
+        description="Password reset via OTP is live, while self-service profile editing (PATCH /auth/me/) and server-side refresh cookie revocation (POST /auth/logout/) are not yet registered in the backend PDF."
         plannedItems={[
           'PATCH /auth/me/ profile updates',
-          'Password reset & change endpoints',
+          'Authenticated /auth/password/change/',
           'POST /auth/logout/ cookie revocation',
         ]}
       />
